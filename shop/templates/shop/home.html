@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}হোম{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+        <div class="container py-5">
+            <h1 class="display-5 fw-bold">স্বাগতম কপোতাক্ষ ভ্যালীতে 🛍️</h1>
+            <p class="col-md-8 fs-5">
+                মানসম্মত প্রোডাক্ট সুলভ মূল্যে। আজই দেখে নিন আমাদের সংগ্রহ।
+            </p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg">
+                এখনই শপিং শুরু করুন
+            </a>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="row mt-5">
+        <h2 class="mb-4">Featured Products</h2>
+        {% for product in products %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No Image">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.price }} ৳</p>
+                        <a href="{% url 'product_detail' product.pk %}" class="btn btn-sm btn-outline-primary">
+                            বিস্তারিত
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">এখনও কোনো প্রোডাক্ট যোগ করা হয়নি।</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg border-0 rounded-4 p-4 mt-4">
+            <h2 class="text-center mb-4 fw-bold">যোগাযোগ করুন</h2>
+            <p class="text-center text-muted mb-4">
+                আপনার যেকোনো প্রশ্ন বা মতামতের জন্য আমাদের সাথে যোগাযোগ করুন। আমরা দ্রুত উত্তর দেব।
+            </p>
+
+            <!-- Contact Form -->
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ field.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm">
+                    পাঠিয়ে দিন
+                </button>
+            </form>
+
+            <hr class="my-4">
+
+            <!-- Contact Info -->
+            <div class="text-center text-muted">
+                <p>📍 আমাদের ঠিকানা: সোনালী ব্যাংকের নিচে, মণিরামপুর পৌরসভা, যশোর</p>
+                <p>📞 ফোন: +8801335915167</p>
+                <p>✉️ ইমেইল: kopotakkhovalley@gmail.com</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

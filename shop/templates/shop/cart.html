@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold">আপনার কার্ট 🛒</h2>
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">প্রোডাক্ট</th>
+                        <th scope="col">মূল্য (৳)</th>
+                        <th scope="col">পরিমাণ</th>
+                        <th scope="col">মোট (৳)</th>
+                        <th scope="col">একশন</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td class="text-start">
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="60" class="me-2">
+                                {% endif %}
+                                {{ item.product.name }}
+                            </td>
+                            <td>{{ item.product.price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'update_cart' item.product.pk %}" class="d-flex justify-content-center align-items-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control form-control-sm w-50 me-2">
+                                    <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                                </form>
+                            </td>
+                            <td>{{ item.total_price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'remove_from_cart' item.product.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <h4>Subtotal: <span class="text-success">{{ cart_total }} ৳</span></h4>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="{% url 'checkout' %}" class="btn btn-lg btn-success fw-bold">Checkout</a>
+        </div>
+
+    {% else %}
+        <p class="text-center text-muted fs-5 mt-5">আপনার কার্টে কোনো প্রোডাক্ট নেই। <a href="{% url 'product_list' %}">এখনই শপিং শুরু করুন</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

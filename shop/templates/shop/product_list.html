@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold">আমাদের প্রোডাক্টসমূহ</h2>
+
+    {% if products %}
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm rounded-4">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top rounded-top-4" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="{% static 'img/no-image.png' %}" class="card-img-top rounded-top-4" alt="No Image">
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-muted mb-2">{{ product.price }} ৳</p>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-primary btn-sm">বিস্তারিত</>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted fs-5 mt-5">এখনও কোনো প্রোডাক্ট যোগ করা হয়নি।</p>
+    {% endif %}
+</div>
+{% endblock %}

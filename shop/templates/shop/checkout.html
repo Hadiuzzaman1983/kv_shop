@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold">Checkout 🛒</h2>
+
+    {% if cart_items %}
+        <div class="row">
+            <!-- Billing Form -->
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm border-0 rounded-4 p-4">
+                    <h4 class="mb-3">Billing Information</h4>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">নাম</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">ইমেইল</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">ঠিকানা</label>
+                            <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">ফোন</label>
+                            <input type="text" class="form-control" id="phone" name="phone" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 fw-bold">Place Order</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0 rounded-4 p-4">
+                    <h4 class="mb-3">Order Summary</h4>
+                    <ul class="list-group mb-3">
+                        {% for item in cart_items %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ item.product.name }} x {{ item.quantity }}
+                                <span>{{ item.total_price }} ৳</span>
+                            </li>
+                        {% endfor %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center fw-bold">
+                            Subtotal
+                            <span>{{ cart_total }} ৳</span>
+                        </li>
+                    </ul>
+                    <p class="text-muted">আপনার অর্ডার Placing করার আগে সমস্ত তথ্য ঠিক আছে কিনা দেখুন।</p>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-center text-muted fs-5 mt-5">আপনার কার্টে কোনো প্রোডাক্ট নেই। <a href="{% url 'product_list' %}">এখনই শপিং শুরু করুন</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
